@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4917A">
+  <title>Repair — After the Fight · Instructions</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/dm-sans-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Playfair Display";
+      font-style: normal;
+      font-weight: 700 800;
+      font-display: swap;
+      src: url("fonts/playfair-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --coral: #F4917A;
+      --coral-dark: #c96d58;
+      --coral-faint: #fff5f3;
+      --black: #1A1A1A;
+      --muted: #5c5654;
+      --page: #f5f0ef;
+      --white: #ffffff;
+      --shadow: 0 10px 28px rgba(26, 26, 26, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--page);
+      color: var(--black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .logo-mark { position: relative; width: 38px; height: 30px; }
+    .logo-c-back, .logo-c-front {
+      position: absolute;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      top: 0;
+    }
+    .logo-c-back { color: #D9D9D9; left: 0; }
+    .logo-c-front { color: var(--black); left: 11px; }
+    .logo-text {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(30px, 7vw, 42px); margin-bottom: 10px; }
+    h2 { font-size: 24px; margin-bottom: 10px; }
+
+    .lede { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    ol, ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      margin-bottom: 8px;
+    }
+
+    .safety {
+      background: var(--coral-faint);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    a { color: var(--coral-dark); font-weight: 700; }
+
+    @media print {
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #eadfdb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <span class="logo-c-back">C</span>
+        <span class="logo-c-front">C</span>
+      </div>
+      <div class="logo-text">Couples<br>Communicate</div>
+    </div>
+
+    <p class="kicker">Buyer instructions</p>
+    <h1>Repair — After the Fight</h1>
+    <p class="lede">A calm, guided flow for two people using one shared phone during or after an argument. Open the app, pass the phone when asked, and keep the conversation slow enough to hear each other.</p>
+
+    <section class="card">
+      <h2>Open the app on a phone</h2>
+      <ol>
+        <li>Download the files from your purchase and keep <strong>index.html</strong> together with the fonts and icons folders.</li>
+        <li>Open <strong>index.html</strong> in Safari on iPhone, or Chrome on Android.</li>
+        <li>If your files app will not run HTML, upload the folder to any static host, or open the published web address you were given, then use the browser.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Open the app on a desktop</h2>
+      <ol>
+        <li>Unzip the download if needed.</li>
+        <li>Double-click <strong>index.html</strong>, or drag it into Chrome, Edge, Safari, or Firefox.</li>
+        <li>Keep the window handy. The layout grows from a phone screen up to a desktop.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Add it to your home screen</h2>
+      <p><strong>iPhone:</strong> open the app in Safari, tap Share, then tap Add to Home Screen.</p>
+      <p><strong>Android:</strong> open the app in Chrome, tap the menu, then tap Add to Home screen or Install app.</p>
+      <p>After the first load, the app can keep working offline. Names, repairs, and settings stay in the browser on that device.</p>
+    </section>
+
+    <section class="card">
+      <h2>How passing the phone works</h2>
+      <ol>
+        <li>Start with <strong>We just had a fight</strong> or <strong>We're still heated</strong>. Both open the cool-down pause.</li>
+        <li>Use the 20-minute timer, or skip it if you are already calm enough to talk.</li>
+        <li>When the screen says to pass the phone, hand it over. The other person looks away until their partner taps continue.</li>
+        <li>Each of you names what happened, what you felt, and what you needed, in private.</li>
+        <li>Then read each sentence out loud. The listener only reflects: “What I hear you saying is…” No defending yet.</li>
+        <li>Each person owns one part of the fight and chooses one repair action.</li>
+        <li>Save the summary if you want it in Past repairs.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Privacy</h2>
+      <p>Everything stays on the device. There is no account, no sign-up, and no server. Names, notes, and saved repairs live in this browser’s local storage only. Clearing site data, or using Clear all data in Settings, removes them. Export a JSON file from Settings if you want a backup.</p>
+    </section>
+
+    <section class="card safety">
+      <h2>Safety</h2>
+      <p>This is a guide for talking, not therapy. If you ever feel unsafe, contact local emergency services or a domestic abuse helpline.</p>
+    </section>
+
+    <p><a href="index.html">Open Repair — After the Fight</a></p>
+  </div>
+</body>
+</html>
