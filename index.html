@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F4917A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Repair">
+  <meta name="description" content="A calm, guided flow for couples to cool down and repair after a fight.">
+  <title>Repair — After the Fight · Couples Communicate</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("fonts/dm-sans-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "DM Sans";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/dm-sans-italic-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Playfair Display";
+      font-style: normal;
+      font-weight: 700 800;
+      font-display: swap;
+      src: url("fonts/playfair-latin.woff2") format("woff2");
+    }
+
+    :root {
+      --coral: #F4917A;
+      --coral-dark: #c96d58;
+      --coral-faint: #fff5f3;
+      --black: #1A1A1A;
+      --gray: #9a9a9a;
+      --muted: #5c5654;
+      --page: #f5f0ef;
+      --white: #ffffff;
+      --line: #eadfdb;
+      --shadow: 0 10px 28px rgba(26, 26, 26, 0.08);
+      --radius: 20px;
+      --tap: 48px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--page);
+      color: var(--black);
+      font-family: "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--coral-dark);
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: min(560px, 100%);
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-mark {
+      position: relative;
+      width: 38px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .logo-c-back,
+    .logo-c-front {
+      position: absolute;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      top: 0;
+    }
+    .logo-c-back { color: #D9D9D9; left: 0; }
+    .logo-c-front { color: var(--black); left: 11px; }
+
+    .logo-text {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .icon-btn {
+      min-width: var(--tap);
+      min-height: var(--tap);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen { animation: none; }
+      * { transition: none !important; }
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(28px, 8vw, 38px); margin-bottom: 10px; }
+    h2 { font-size: clamp(24px, 6.5vw, 30px); margin-bottom: 10px; }
+    h3 { font-size: 20px; margin-bottom: 8px; }
+
+    .lede, .help, .safety {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    .lede { margin-bottom: 16px; }
+
+    .safety {
+      background: var(--coral-faint);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      color: var(--black);
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      min-height: var(--tap);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+    input:focus, textarea:focus {
+      border-color: var(--coral);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 17px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: var(--black);
+    }
+    .btn-primary:hover { background: var(--coral-dark); color: var(--black); }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      min-height: var(--tap);
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: #8a2d2d;
+      border: 1.5px solid #e3c4c4;
+    }
+
+    .home-hero { margin: 8px 0 18px; }
+    .home-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--coral-faint);
+      border: 1.5px solid transparent;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      margin-bottom: 8px;
+    }
+
+    .timer-face {
+      text-align: center;
+      padding: 18px 8px 8px;
+    }
+    .timer-time {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(56px, 18vw, 76px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1;
+      margin: 8px 0 16px;
+    }
+    .timer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .prompt-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prompt-list li {
+      background: var(--coral-faint);
+      border-radius: 14px;
+      padding: 12px 14px;
+      line-height: 1.45;
+    }
+
+    .pass-card {
+      text-align: center;
+      padding: 28px 18px;
+    }
+    .pass-card h2 { margin-bottom: 8px; }
+
+    .sentence {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(22px, 6vw, 28px);
+      line-height: 1.35;
+    }
+
+    .share-block + .share-block { margin-top: 16px; }
+    .who {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      margin-bottom: 8px;
+    }
+
+    .summary-grid { display: flex; flex-direction: column; gap: 12px; }
+    .summary-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .summary-k {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .summary-v { font-size: 16px; line-height: 1.45; }
+
+    .repair-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .repair-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .repair-date { color: var(--muted); font-size: 14px; }
+
+    .pattern {
+      background: var(--coral-faint);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--tap);
+    }
+    .toggle input {
+      width: 48px;
+      height: 28px;
+      accent-color: var(--coral-dark);
+    }
+
+    .row-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      z-index: 20;
+    }
+
+    .footer-note {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .app { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <span class="logo-c-back">C</span>
+          <span class="logo-c-front">C</span>
+        </div>
+        <div class="logo-text">Couples<br>Communicate</div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Open settings">⚙</button>
+    </header>
+
+    <main id="app"></main>
+    <p class="footer-note">A guide for talking. Everything stays on this device.</p>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "cc-repair-after-the-fight-v1";
+    const TIMER_MS = 20 * 60 * 1000;
+    const TRIGGERS = ["felt unheard", "felt criticised", "felt ignored", "felt disrespected", "tired or stressed", "money", "chores", "family", "intimacy", "other"];
+    const FEELINGS = ["hurt", "angry", "anxious", "lonely", "embarrassed", "overwhelmed", "rejected", "disappointed"];
+    const NEEDS = ["to be heard", "reassurance", "space", "an apology", "help", "affection", "understanding", "time"];
+    const OWNED = ["I raised my voice", "I shut down", "I got defensive", "I assumed the worst", "I brought up old stuff", "I dismissed your feelings", "other"];
+    const REPAIRS = ["apologise for my part", "hug", "make a plan for next time", "take something off your plate", "plan a quiet evening together", "go to bed with a kind word", "other"];
+    const CALM_PROMPTS = [
+      "Breathe slowly. In for four, out for six.",
+      "Drink a glass of water.",
+      "Write down what you felt. Do not send it."
+    ];
+    const SAFETY = "This is a guide for talking, not therapy. If you ever feel unsafe, contact local emergency services or a domestic abuse helpline.";
+
+    const defaultState = () => ({
+      names: { p1: "", p2: "" },
+      setupDone: false,
+      settings: { sound: true, vibration: true },
+      session: null,
+      repairs: []
+    });
+
+    let state = loadState();
+    let view = { screen: "boot", partner: 1, pendingScreen: null };
+    let timerTick = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          names: { ...defaultState().names, ...(parsed.names || {}) },
+          settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+          repairs: Array.isArray(parsed.repairs) ? parsed.repairs : []
+        };
+      } catch (err) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function partnerName(n) {
+      const key = n === 2 ? "p2" : "p1";
+      return state.names[key] || (n === 2 ? "Partner 2" : "Partner 1");
+    }
+
+    function emptyPartner() {
+      return {
+        triggers: [],
+        triggerNote: "",
+        feelings: [],
+        needs: [],
+        sentence: "",
+        owned: "",
+        ownedOther: "",
+        repair: "",
+        repairOther: ""
+      };
+    }
+
+    function startSession(mode) {
+      state.session = {
+        mode,
+        startedAt: new Date().toISOString(),
+        step: "pause",
+        timer: { status: "idle", remainingMs: TIMER_MS, endsAt: null },
+        p1: emptyPartner(),
+        p2: emptyPartner(),
+        checkInAt: ""
+      };
+      saveState();
+      show("pause");
+    }
+
+    function sessionPartner(n) {
+      return n === 2 ? state.session.p2 : state.session.p1;
+    }
+
+    function joinList(items) {
+      const clean = (items || []).filter(Boolean);
+      if (!clean.length) return "";
+      if (clean.length === 1) return clean[0];
+      if (clean.length === 2) return clean[0] + " and " + clean[1];
+      return clean.slice(0, -1).join(", ") + ", and " + clean[clean.length - 1];
+    }
+
+    function triggerPhrase(partner) {
+      const chips = joinList(partner.triggers);
+      const note = (partner.triggerNote || "").trim();
+      if (chips && note) return chips + " — " + note;
+      return chips || note || "this happened";
+    }
+
+    function buildSentence(partner) {
+      const when = triggerPhrase(partner);
+      const felt = joinList(partner.feelings) || "…";
+      const needed = joinList(partner.needs) || "…";
+      return "When " + when + ", I felt " + felt + ". What I needed was " + needed + ".";
+    }
+
+    function ownedLabel(partner) {
+      if (partner.owned === "other") return partner.ownedOther.trim() || "other";
+      return partner.owned;
+    }
+
+    function repairLabel(partner) {
+      if (partner.repair === "other") return partner.repairOther.trim() || "other";
+      return partner.repair;
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function remainingMs() {
+      const timer = state.session && state.session.timer;
+      if (!timer) return TIMER_MS;
+      if (timer.status === "running" && timer.endsAt) {
+        return Math.max(0, timer.endsAt - Date.now());
+      }
+      return Math.max(0, timer.remainingMs ?? TIMER_MS);
+    }
+
+    function formatTime(ms) {
+      const total = Math.ceil(ms / 1000);
+      const m = String(Math.floor(total / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      return m + ":" + s;
+    }
+
+    function stopTick() {
+      if (timerTick) {
+        clearInterval(timerTick);
+        timerTick = null;
+      }
+    }
+
+    function playEndCue() {
+      if (state.settings.vibration && navigator.vibrate) {
+        navigator.vibrate([180, 80, 180]);
+      }
+      if (!state.settings.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 523.25;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (err) {}
+    }
+
+    function finishTimer() {
+      if (!state.session) return;
+      state.session.timer = { status: "done", remainingMs: 0, endsAt: null };
+      state.session.step = "pause-ready";
+      saveState();
+      stopTick();
+      playEndCue();
+      show("pause-ready");
+    }
+
+    function startTick() {
+      stopTick();
+      timerTick = setInterval(() => {
+        if (!state.session || state.session.timer.status !== "running") return;
+        const left = remainingMs();
+        const face = document.getElementById("timerTime");
+        if (face) face.textContent = formatTime(left);
+        if (left <= 0) finishTimer();
+      }, 250);
+    }
+
+    const FLOW_SCREENS = ["pause", "pause-ready", "handoff", "happened", "felt", "share-1", "share-2", "own", "repair", "checkin", "summary"];
+
+    function show(screen, extra) {
+      view = { ...view, screen, ...(extra || {}) };
+      if (state.session && FLOW_SCREENS.includes(screen)) {
+        state.session.step = screen;
+        state.session.partner = view.partner;
+        state.session.pendingScreen = view.pendingScreen;
+        saveState();
+      }
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      stopTick();
+      view.screen = "home";
+      render();
+    }
+
+    function requireSession() {
+      if (!state.session) {
+        goHome();
+        return false;
+      }
+      return true;
+    }
+
+    function chipGroup(name, options, selected, multi) {
+      return `<div class="chips" role="${multi ? "group" : "radiogroup"}" aria-label="${escapeHtml(name)}">
+        ${options.map((opt) => {
+          const on = multi ? selected.includes(opt) : selected === opt;
+          return `<button type="button" class="chip" data-chip="${escapeHtml(opt)}" data-group="${escapeHtml(name)}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(opt)}</button>`;
+        }).join("")}
+      </div>`;
+    }
+
+    function renderSetup() {
+      return `
+        <section class="screen active" aria-labelledby="setupTitle">
+          <p class="home-kicker">First open</p>
+          <h1 id="setupTitle">Repair — After the Fight</h1>
+          <p class="lede">A calm guide you can use together on one phone, during or after an argument.</p>
+          <form class="card stack" id="setupForm">
+            <label class="field">Partner 1 name
+              <input type="text" name="p1" maxlength="40" autocomplete="off" required value="${escapeHtml(state.names.p1)}" placeholder="Partner 1">
+            </label>
+            <label class="field">Partner 2 name
+              <input type="text" name="p2" maxlength="40" autocomplete="off" required value="${escapeHtml(state.names.p2)}" placeholder="Partner 2">
+            </label>
+            <button class="btn btn-primary" type="submit">Save names and continue</button>
+          </form>
+          <p class="safety">${escapeHtml(SAFETY)}</p>
+        </section>`;
+    }
+
+    function renderHome() {
+      const resume = state.session ? `<button class="btn btn-secondary" type="button" id="resumeBtn">Continue this repair</button>` : "";
+      return `
+        <section class="screen active" aria-labelledby="homeTitle">
+          <div class="home-hero">
+            <p class="home-kicker">One shared phone</p>
+            <h1 id="homeTitle">Repair — After the Fight</h1>
+            <p class="lede">Cool down, speak in turn, and choose a small repair. Pass the phone when the screen asks.</p>
+          </div>
+          <div class="stack">
+            <button class="btn btn-primary" type="button" id="fightBtn">We just had a fight</button>
+            <button class="btn btn-secondary" type="button" id="heatedBtn">We're still heated</button>
+            ${resume}
+            <button class="btn btn-ghost" type="button" id="pastBtn">Past repairs</button>
+          </div>
+          <p class="safety">${escapeHtml(SAFETY)}</p>
+        </section>`;
+    }
+
+    function renderPause() {
+      const timer = state.session.timer;
+      const running = timer.status === "running";
+      const paused = timer.status === "paused";
+      return `
+        <section class="screen active" aria-labelledby="pauseTitle">
+          <p class="step-label">Step 1 · Pause</p>
+          <h2 id="pauseTitle">Take twenty minutes</h2>
+          <p class="lede">A flooded nervous system cannot repair. Cool down first, then come back.</p>
+          <div class="card timer-face">
+            <p class="help">Cool-down timer</p>
+            <div class="timer-time" id="timerTime" aria-live="polite">${formatTime(remainingMs())}</div>
+            <div class="timer-actions">
+              <button class="btn btn-primary" type="button" id="timerToggle">${running ? "Pause" : paused ? "Resume" : "Start"}</button>
+              <button class="btn btn-secondary" type="button" id="timerSkip">Skip</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>While you wait</h3>
+            <ul class="prompt-list">
+              ${CALM_PROMPTS.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+            </ul>
+          </div>
+          <button class="btn btn-ghost" type="button" id="leaveFlow">Back to home</button>
+        </section>`;
+    }
+
+    function renderPauseReady() {
+      return `
+        <section class="screen active" aria-labelledby="readyTitle">
+          <p class="step-label">Step 1 · Pause</p>
+          <div class="card pass-card">
+            <h2 id="readyTitle">Ready to come back together?</h2>
+            <p class="lede">If either of you is still flooded, wait a little longer. When you are both ready, continue.</p>
+            <div class="stack" style="margin-top:18px">
+              <button class="btn btn-primary" type="button" id="readyContinue">We're ready</button>
+              <button class="btn btn-secondary" type="button" id="readyWait">Give us more time</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderHandoff() {
+      const name = partnerName(view.partner);
+      return `
+        <section class="screen active" aria-labelledby="handoffTitle">
+          <div class="card pass-card">
+            <p class="step-label">Pass the phone</p>
+            <h2 id="handoffTitle">Pass the phone to ${escapeHtml(name)}</h2>
+            <p class="lede">The next answers stay private until you share. Look away until ${escapeHtml(name)} is ready.</p>
+            <button class="btn btn-primary" type="button" id="handoffContinue" style="margin-top:18px">I'm ${escapeHtml(name)}, continue</button>
+          </div>
+        </section>`;
+    }
+
+    function renderHappened() {
+      const p = sessionPartner(view.partner);
+      const name = partnerName(view.partner);
+      return `
+        <section class="screen active" aria-labelledby="happenedTitle">
+          <p class="step-label">Step 2 · What happened · ${escapeHtml(name)}</p>
+          <h2 id="happenedTitle">What set this off for you?</h2>
+          <p class="lede">Tap every trigger that fits. This stays private for now.</p>
+          <div class="card stack">
+            ${chipGroup("triggers", TRIGGERS, p.triggers, true)}
+            <label class="field">Optional one-line note
+              <input type="text" id="triggerNote" maxlength="120" value="${escapeHtml(p.triggerNote)}" placeholder="A few words, if you want">
+            </label>
+            <button class="btn btn-primary" type="button" id="happenedNext" ${p.triggers.length || p.triggerNote.trim() ? "" : "disabled"}>Continue</button>
+          </div>
+        </section>`;
+    }
+
+    function renderFelt() {
+      const p = sessionPartner(view.partner);
+      const name = partnerName(view.partner);
+      if (!p.sentence) p.sentence = buildSentence(p);
+      return `
+        <section class="screen active" aria-labelledby="feltTitle">
+          <p class="step-label">Step 3 · Felt and needed · ${escapeHtml(name)}</p>
+          <h2 id="feltTitle">What did you feel, and what did you need?</h2>
+          <div class="card stack">
+            <h3>I felt</h3>
+            ${chipGroup("feelings", FEELINGS, p.feelings, true)}
+            <h3>I needed</h3>
+            ${chipGroup("needs", NEEDS, p.needs, true)}
+            <label class="field">Your sentence
+              <textarea id="sentenceField">${escapeHtml(p.sentence)}</textarea>
+            </label>
+            <button class="btn btn-primary" type="button" id="feltNext" ${p.feelings.length && p.needs.length ? "" : "disabled"}>Save and continue</button>
+          </div>
+        </section>`;
+    }
+
+    function renderShare(which) {
+      const n = which === 2 ? 2 : 1;
+      const p = sessionPartner(n);
+      const name = partnerName(n);
+      const nextLabel = n === 1 ? "Now hear " + partnerName(2) : "Continue";
+      return `
+        <section class="screen active" aria-labelledby="shareTitle">
+          <p class="step-label">Step 4 · Share</p>
+          <h2 id="shareTitle">${escapeHtml(name)} speaks</h2>
+          <div class="card share-block">
+            <p class="who">${escapeHtml(name)}</p>
+            <p class="sentence">${escapeHtml(p.sentence || buildSentence(p))}</p>
+          </div>
+          <div class="card">
+            <p class="lede">Read it out loud. The listener only reflects back: “What I hear you saying is…” No defending yet.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="shareNext">${escapeHtml(nextLabel)}</button>
+        </section>`;
+    }
+
+    function renderOwn() {
+      const p = sessionPartner(view.partner);
+      const name = partnerName(view.partner);
+      return `
+        <section class="screen active" aria-labelledby="ownTitle">
+          <p class="step-label">Step 5 · Own your part · ${escapeHtml(name)}</p>
+          <h2 id="ownTitle">Name one thing you did</h2>
+          <p class="lede">Repair starts with your own part, not your partner's.</p>
+          <div class="card stack">
+            ${chipGroup("owned", OWNED, p.owned, false)}
+            <label class="field ${p.owned === "other" ? "" : "hidden"}" id="ownedOtherWrap">If other, name it
+              <input type="text" id="ownedOther" maxlength="80" value="${escapeHtml(p.ownedOther)}">
+            </label>
+            <button class="btn btn-primary" type="button" id="ownNext" ${p.owned && (p.owned !== "other" || p.ownedOther.trim()) ? "" : "disabled"}>Continue</button>
+          </div>
+        </section>`;
+    }
+
+    function renderRepair() {
+      const p = sessionPartner(view.partner);
+      const name = partnerName(view.partner);
+      return `
+        <section class="screen active" aria-labelledby="repairTitle">
+          <p class="step-label">Step 6 · Repair · ${escapeHtml(name)}</p>
+          <h2 id="repairTitle">Choose one repair</h2>
+          <p class="lede">Pick a small action you can actually do.</p>
+          <div class="card stack">
+            ${chipGroup("repair", REPAIRS, p.repair, false)}
+            <label class="field ${p.repair === "other" ? "" : "hidden"}" id="repairOtherWrap">If other, name it
+              <input type="text" id="repairOther" maxlength="80" value="${escapeHtml(p.repairOther)}">
+            </label>
+            <button class="btn btn-primary" type="button" id="repairNext" ${p.repair && (p.repair !== "other" || p.repairOther.trim()) ? "" : "disabled"}>Continue</button>
+          </div>
+        </section>`;
+    }
+
+    function renderCheckin() {
+      return `
+        <section class="screen active" aria-labelledby="checkinTitle">
+          <p class="step-label">Step 6 · Repair</p>
+          <h2 id="checkinTitle">Check back in?</h2>
+          <p class="lede">Optional. Set a time to see how you both are later.</p>
+          <div class="card stack">
+            <label class="field">Check-in time
+              <input type="datetime-local" id="checkInAt" value="${escapeHtml(state.session.checkInAt || "")}">
+            </label>
+            <button class="btn btn-primary" type="button" id="checkinNext">See the summary</button>
+            <button class="btn btn-ghost" type="button" id="checkinSkip">Skip this</button>
+          </div>
+        </section>`;
+    }
+
+    function summaryHtml(session, names) {
+      const p1 = names.p1 || "Partner 1";
+      const p2 = names.p2 || "Partner 2";
+      const check = session.checkInAt ? formatDate(session.checkInAt) : "None set";
+      return `
+        <div class="card" id="summaryCard">
+          <p class="step-label">Repair summary</p>
+          <h2>You came back together</h2>
+          <p class="repair-date">${escapeHtml(formatDate(session.startedAt || new Date().toISOString()))}</p>
+          <div class="summary-grid" style="margin-top:16px">
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p1)} trigger</div><div class="summary-v">${escapeHtml(triggerPhrase(session.p1))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p2)} trigger</div><div class="summary-v">${escapeHtml(triggerPhrase(session.p2))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p1)} felt / needed</div><div class="summary-v">${escapeHtml(joinList(session.p1.feelings))} · ${escapeHtml(joinList(session.p1.needs))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p2)} felt / needed</div><div class="summary-v">${escapeHtml(joinList(session.p2.feelings))} · ${escapeHtml(joinList(session.p2.needs))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p1)} owned</div><div class="summary-v">${escapeHtml(ownedLabel(session.p1))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p2)} owned</div><div class="summary-v">${escapeHtml(ownedLabel(session.p2))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p1)} repair</div><div class="summary-v">${escapeHtml(repairLabel(session.p1))}</div></div>
+            <div class="summary-row"><div class="summary-k">${escapeHtml(p2)} repair</div><div class="summary-v">${escapeHtml(repairLabel(session.p2))}</div></div>
+            <div class="summary-row"><div class="summary-k">Check back in</div><div class="summary-v">${escapeHtml(check)}</div></div>
+          </div>
+        </div>`;
+    }
+
+    function summaryText(session, names) {
+      const p1 = names.p1 || "Partner 1";
+      const p2 = names.p2 || "Partner 2";
+      return [
+        "Repair — After the Fight",
+        formatDate(session.startedAt || new Date().toISOString()),
+        "",
+        p1 + " trigger: " + triggerPhrase(session.p1),
+        p2 + " trigger: " + triggerPhrase(session.p2),
+        p1 + " felt: " + joinList(session.p1.feelings),
+        p1 + " needed: " + joinList(session.p1.needs),
+        p2 + " felt: " + joinList(session.p2.feelings),
+        p2 + " needed: " + joinList(session.p2.needs),
+        p1 + ": " + (session.p1.sentence || buildSentence(session.p1)),
+        p2 + ": " + (session.p2.sentence || buildSentence(session.p2)),
+        p1 + " owned: " + ownedLabel(session.p1),
+        p2 + " owned: " + ownedLabel(session.p2),
+        p1 + " repair: " + repairLabel(session.p1),
+        p2 + " repair: " + repairLabel(session.p2),
+        "Check back in: " + (session.checkInAt ? formatDate(session.checkInAt) : "None set")
+      ].join("\n");
+    }
+
+    function renderSummary() {
+      return `
+        <section class="screen active" aria-labelledby="summaryTitle">
+          <p class="step-label">Step 7 · Summary</p>
+          <h2 id="summaryTitle" class="sr-only">Summary card</h2>
+          ${summaryHtml(state.session, state.names)}
+          <div class="stack">
+            <button class="btn btn-primary" type="button" id="saveRepair">Save to Past repairs</button>
+            <div class="row-actions">
+              <button class="btn btn-secondary" type="button" id="copyRepair">Copy as text</button>
+              <button class="btn btn-secondary" type="button" id="shareRepair">Share</button>
+            </div>
+            <button class="btn btn-ghost" type="button" id="summaryHome">Back to home</button>
+          </div>
+        </section>`;
+    }
+
+    function mostCommon(values) {
+      const counts = {};
+      values.filter(Boolean).forEach((v) => { counts[v] = (counts[v] || 0) + 1; });
+      let best = "";
+      let n = 0;
+      Object.keys(counts).forEach((k) => {
+        if (counts[k] > n) { best = k; n = counts[k]; }
+      });
+      return best;
+    }
+
+    function renderPast() {
+      const repairs = [...state.repairs].sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
+      let pattern = "";
+      if (repairs.length >= 3) {
+        const triggers = repairs.flatMap((r) => [...(r.p1.triggers || []), ...(r.p2.triggers || [])]);
+        const feelings = repairs.flatMap((r) => [...(r.p1.feelings || []), ...(r.p2.feelings || [])]);
+        pattern = `<div class="pattern">From your saved repairs, the most common trigger is <strong>${escapeHtml(mostCommon(triggers) || "—")}</strong>, and the most common feeling is <strong>${escapeHtml(mostCommon(feelings) || "—")}</strong>.</div>`;
+      }
+      const list = repairs.length ? repairs.map((r) => `
+        <article class="card repair-item">
+          <div class="repair-meta">
+            <h3>${escapeHtml(formatDate(r.savedAt))}</h3>
+            <button class="btn btn-ghost" type="button" data-delete="${escapeHtml(r.id)}" aria-label="Delete repair from ${escapeHtml(formatDate(r.savedAt))}">Delete</button>
+          </div>
+          <p>${escapeHtml((r.names && r.names.p1) || "Partner 1")}: ${escapeHtml(triggerPhrase(r.p1))}</p>
+          <p>${escapeHtml((r.names && r.names.p2) || "Partner 2")}: ${escapeHtml(triggerPhrase(r.p2))}</p>
+          <button class="btn btn-secondary" type="button" data-open="${escapeHtml(r.id)}">Open summary</button>
+        </article>`).join("") : `<div class="card"><p class="lede">No saved repairs yet. Finish a repair and tap Save.</p></div>`;
+      return `
+        <section class="screen active" aria-labelledby="pastTitle">
+          <h2 id="pastTitle">Past repairs</h2>
+          ${pattern}
+          ${list}
+          ${repairs.length ? `<button class="btn btn-danger" type="button" id="clearRepairs">Clear all repairs</button>` : ""}
+          <button class="btn btn-ghost" type="button" id="pastHome">Back to home</button>
+        </section>`;
+    }
+
+    function renderPastDetail() {
+      const repair = state.repairs.find((r) => r.id === view.repairId);
+      if (!repair) return renderPast();
+      return `
+        <section class="screen active">
+          ${summaryHtml(repair, repair.names || state.names)}
+          <button class="btn btn-secondary" type="button" id="detailBack">Back to past repairs</button>
+        </section>`;
+    }
+
+    function renderSettings() {
+      return `
+        <section class="screen active" aria-labelledby="settingsTitle">
+          <h2 id="settingsTitle">Settings</h2>
+          <form class="card stack" id="namesForm">
+            <label class="field">Partner 1 name
+              <input type="text" name="p1" maxlength="40" required value="${escapeHtml(state.names.p1)}">
+            </label>
+            <label class="field">Partner 2 name
+              <input type="text" name="p2" maxlength="40" required value="${escapeHtml(state.names.p2)}">
+            </label>
+            <button class="btn btn-primary" type="submit">Save names</button>
+          </form>
+          <div class="card stack">
+            <label class="toggle">Sound at timer end
+              <input type="checkbox" id="soundToggle" ${state.settings.sound ? "checked" : ""}>
+            </label>
+            <label class="toggle">Vibration at timer end
+              <input type="checkbox" id="vibrateToggle" ${state.settings.vibration ? "checked" : ""}>
+            </label>
+          </div>
+          <div class="card stack">
+            <button class="btn btn-secondary" type="button" id="exportBtn">Export data as JSON</button>
+            <label class="btn btn-secondary" for="importFile">Import data from JSON</label>
+            <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+            <button class="btn btn-danger" type="button" id="clearAll">Clear all data</button>
+          </div>
+          <p class="safety">${escapeHtml(SAFETY)}</p>
+          <button class="btn btn-ghost" type="button" id="settingsHome">Back to home</button>
+        </section>`;
+    }
+
+    function renderConfirm(kind) {
+      const copy = kind === "clear-repairs"
+        ? { title: "Clear all past repairs?", body: "This removes every saved repair from this device.", action: "Clear repairs" }
+        : { title: "Clear all data?", body: "This removes names, settings, the current repair, and past repairs from this device.", action: "Clear everything" };
+      return `
+        <section class="screen active">
+          <div class="card pass-card">
+            <h2>${copy.title}</h2>
+            <p class="lede">${copy.body}</p>
+            <div class="stack" style="margin-top:18px">
+              <button class="btn btn-danger" type="button" id="confirmYes">${copy.action}</button>
+              <button class="btn btn-secondary" type="button" id="confirmNo">Keep my data</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      const settingsBtn = document.getElementById("settingsBtn");
+      settingsBtn.classList.toggle("hidden", view.screen === "setup" || !state.setupDone);
+
+      if (!state.setupDone || view.screen === "setup") {
+        root.innerHTML = renderSetup();
+        bind();
+        return;
+      }
+
+      const screens = {
+        home: renderHome,
+        pause: renderPause,
+        "pause-ready": renderPauseReady,
+        handoff: renderHandoff,
+        happened: renderHappened,
+        felt: renderFelt,
+        "share-1": () => renderShare(1),
+        "share-2": () => renderShare(2),
+        own: renderOwn,
+        repair: renderRepair,
+        checkin: renderCheckin,
+        summary: renderSummary,
+        past: renderPast,
+        "past-detail": renderPastDetail,
+        settings: renderSettings,
+        "confirm-clear-repairs": () => renderConfirm("clear-repairs"),
+        "confirm-clear-all": () => renderConfirm("clear-all")
+      };
+
+      root.innerHTML = (screens[view.screen] || renderHome)();
+      bind();
+      if (view.screen === "pause" && state.session && state.session.timer.status === "running") startTick();
+      else stopTick();
+    }
+
+    function bindChips(multi, onChange) {
+      document.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const value = btn.getAttribute("data-chip");
+          onChange(value, multi);
+        });
+      });
+    }
+
+    function bind() {
+      const setupForm = document.getElementById("setupForm");
+      if (setupForm) {
+        setupForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const data = new FormData(setupForm);
+          const p1 = String(data.get("p1") || "").trim();
+          const p2 = String(data.get("p2") || "").trim();
+          if (!p1 || !p2) return;
+          state.names = { p1, p2 };
+          state.setupDone = true;
+          saveState();
+          show("home");
+        });
+      }
+
+      const fightBtn = document.getElementById("fightBtn");
+      if (fightBtn) fightBtn.addEventListener("click", () => startSession("fight"));
+      const heatedBtn = document.getElementById("heatedBtn");
+      if (heatedBtn) heatedBtn.addEventListener("click", () => startSession("heated"));
+      const pastBtn = document.getElementById("pastBtn");
+      if (pastBtn) pastBtn.addEventListener("click", () => show("past"));
+      const resumeBtn = document.getElementById("resumeBtn");
+      if (resumeBtn) resumeBtn.addEventListener("click", () => {
+        const step = (state.session && state.session.step) || "pause";
+        view.partner = (state.session && state.session.partner) || 1;
+        view.pendingScreen = (state.session && state.session.pendingScreen) || "happened";
+        show(step === "boot" || step === "home" ? "pause" : step);
+      });
+
+      const timerToggle = document.getElementById("timerToggle");
+      if (timerToggle) timerToggle.addEventListener("click", () => {
+        const timer = state.session.timer;
+        if (timer.status === "running") {
+          state.session.timer = { status: "paused", remainingMs: remainingMs(), endsAt: null };
+        } else {
+          const left = remainingMs() || TIMER_MS;
+          state.session.timer = { status: "running", remainingMs: left, endsAt: Date.now() + left };
+        }
+        saveState();
+        render();
+      });
+      const timerSkip = document.getElementById("timerSkip");
+      if (timerSkip) timerSkip.addEventListener("click", () => {
+        state.session.timer = { status: "skipped", remainingMs: remainingMs(), endsAt: null };
+        saveState();
+        show("pause-ready");
+      });
+      const leaveFlow = document.getElementById("leaveFlow");
+      if (leaveFlow) leaveFlow.addEventListener("click", goHome);
+
+      const readyContinue = document.getElementById("readyContinue");
+      if (readyContinue) readyContinue.addEventListener("click", () => {
+        view.partner = 1;
+        view.pendingScreen = "happened";
+        show("handoff");
+      });
+      const readyWait = document.getElementById("readyWait");
+      if (readyWait) readyWait.addEventListener("click", () => {
+        state.session.timer = { status: "idle", remainingMs: TIMER_MS, endsAt: null };
+        saveState();
+        show("pause");
+      });
+
+      const handoffContinue = document.getElementById("handoffContinue");
+      if (handoffContinue) handoffContinue.addEventListener("click", () => show(view.pendingScreen || "happened"));
+
+      if (view.screen === "happened") {
+        bindChips(true, (value) => {
+          const p = sessionPartner(view.partner);
+          p.triggers = p.triggers.includes(value) ? p.triggers.filter((x) => x !== value) : [...p.triggers, value];
+          saveState();
+          render();
+        });
+        const note = document.getElementById("triggerNote");
+        if (note) note.addEventListener("input", () => {
+          sessionPartner(view.partner).triggerNote = note.value;
+          saveState();
+          const next = document.getElementById("happenedNext");
+          const p = sessionPartner(view.partner);
+          next.disabled = !(p.triggers.length || p.triggerNote.trim());
+        });
+        const happenedNext = document.getElementById("happenedNext");
+        if (happenedNext) happenedNext.addEventListener("click", () => {
+          if (view.partner === 1) {
+            view.partner = 2;
+            view.pendingScreen = "happened";
+            show("handoff");
+          } else {
+            view.partner = 1;
+            view.pendingScreen = "felt";
+            show("handoff");
+          }
+        });
+      }
+
+      if (view.screen === "felt") {
+        document.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const value = btn.getAttribute("data-chip");
+            const group = btn.getAttribute("data-group");
+            const p = sessionPartner(view.partner);
+            const key = group === "needs" ? "needs" : "feelings";
+            p[key] = p[key].includes(value) ? p[key].filter((x) => x !== value) : [...p[key], value];
+            p.sentence = buildSentence(p);
+            saveState();
+            render();
+          });
+        });
+        const sentenceField = document.getElementById("sentenceField");
+        if (sentenceField) sentenceField.addEventListener("input", () => {
+          sessionPartner(view.partner).sentence = sentenceField.value;
+          saveState();
+        });
+        const feltNext = document.getElementById("feltNext");
+        if (feltNext) feltNext.addEventListener("click", () => {
+          const p = sessionPartner(view.partner);
+          if (!p.sentence.trim()) p.sentence = buildSentence(p);
+          saveState();
+          if (view.partner === 1) {
+            view.partner = 2;
+            view.pendingScreen = "felt";
+            show("handoff");
+          } else {
+            show("share-1");
+          }
+        });
+      }
+
+      const shareNext = document.getElementById("shareNext");
+      if (shareNext) shareNext.addEventListener("click", () => {
+        if (view.screen === "share-1") show("share-2");
+        else {
+          view.partner = 1;
+          view.pendingScreen = "own";
+          show("handoff");
+        }
+      });
+
+      if (view.screen === "own") {
+        document.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sessionPartner(view.partner).owned = btn.getAttribute("data-chip");
+            saveState();
+            render();
+          });
+        });
+        const ownedOther = document.getElementById("ownedOther");
+        if (ownedOther) ownedOther.addEventListener("input", () => {
+          sessionPartner(view.partner).ownedOther = ownedOther.value;
+          saveState();
+          document.getElementById("ownNext").disabled = !ownedOther.value.trim();
+        });
+        const ownNext = document.getElementById("ownNext");
+        if (ownNext) ownNext.addEventListener("click", () => {
+          if (view.partner === 1) {
+            view.partner = 2;
+            view.pendingScreen = "own";
+            show("handoff");
+          } else {
+            view.partner = 1;
+            view.pendingScreen = "repair";
+            show("handoff");
+          }
+        });
+      }
+
+      if (view.screen === "repair") {
+        document.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sessionPartner(view.partner).repair = btn.getAttribute("data-chip");
+            saveState();
+            render();
+          });
+        });
+        const repairOther = document.getElementById("repairOther");
+        if (repairOther) repairOther.addEventListener("input", () => {
+          sessionPartner(view.partner).repairOther = repairOther.value;
+          saveState();
+          document.getElementById("repairNext").disabled = !repairOther.value.trim();
+        });
+        const repairNext = document.getElementById("repairNext");
+        if (repairNext) repairNext.addEventListener("click", () => {
+          if (view.partner === 1) {
+            view.partner = 2;
+            view.pendingScreen = "repair";
+            show("handoff");
+          } else {
+            show("checkin");
+          }
+        });
+      }
+
+      const checkinNext = document.getElementById("checkinNext");
+      if (checkinNext) checkinNext.addEventListener("click", () => {
+        state.session.checkInAt = document.getElementById("checkInAt").value;
+        saveState();
+        show("summary");
+      });
+      const checkinSkip = document.getElementById("checkinSkip");
+      if (checkinSkip) checkinSkip.addEventListener("click", () => {
+        state.session.checkInAt = "";
+        saveState();
+        show("summary");
+      });
+
+      const saveRepair = document.getElementById("saveRepair");
+      if (saveRepair) saveRepair.addEventListener("click", () => {
+        const entry = {
+          id: "r-" + Date.now(),
+          savedAt: new Date().toISOString(),
+          names: { ...state.names },
+          ...JSON.parse(JSON.stringify(state.session))
+        };
+        state.repairs.unshift(entry);
+        state.session = null;
+        saveState();
+        showToast("Saved to Past repairs");
+        show("past");
+      });
+      const copyRepair = document.getElementById("copyRepair");
+      if (copyRepair) copyRepair.addEventListener("click", async () => {
+        const text = summaryText(state.session, state.names);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied as text");
+        } catch (err) {
+          showToast("Copy failed");
+        }
+      });
+      const shareRepair = document.getElementById("shareRepair");
+      if (shareRepair) shareRepair.addEventListener("click", async () => {
+        const text = summaryText(state.session, state.names);
+        if (navigator.share) {
+          try { await navigator.share({ title: "Repair — After the Fight", text }); }
+          catch (err) {}
+        } else {
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast("Share is unavailable, so the summary was copied");
+          } catch (err) {
+            showToast("Share is unavailable on this device");
+          }
+        }
+      });
+      const summaryHome = document.getElementById("summaryHome");
+      if (summaryHome) summaryHome.addEventListener("click", goHome);
+
+      const pastHome = document.getElementById("pastHome");
+      if (pastHome) pastHome.addEventListener("click", goHome);
+      document.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-delete");
+          state.repairs = state.repairs.filter((r) => r.id !== id);
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          view.repairId = btn.getAttribute("data-open");
+          show("past-detail");
+        });
+      });
+      const clearRepairs = document.getElementById("clearRepairs");
+      if (clearRepairs) clearRepairs.addEventListener("click", () => show("confirm-clear-repairs"));
+      const detailBack = document.getElementById("detailBack");
+      if (detailBack) detailBack.addEventListener("click", () => show("past"));
+
+      const namesForm = document.getElementById("namesForm");
+      if (namesForm) namesForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(namesForm);
+        state.names = {
+          p1: String(data.get("p1") || "").trim() || state.names.p1,
+          p2: String(data.get("p2") || "").trim() || state.names.p2
+        };
+        saveState();
+        showToast("Names saved");
+      });
+      const soundToggle = document.getElementById("soundToggle");
+      if (soundToggle) soundToggle.addEventListener("change", () => {
+        state.settings.sound = soundToggle.checked;
+        saveState();
+      });
+      const vibrateToggle = document.getElementById("vibrateToggle");
+      if (vibrateToggle) vibrateToggle.addEventListener("change", () => {
+        state.settings.vibration = vibrateToggle.checked;
+        saveState();
+      });
+      const exportBtn = document.getElementById("exportBtn");
+      if (exportBtn) exportBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "repair-after-the-fight.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+      const importFile = document.getElementById("importFile");
+      if (importFile) importFile.addEventListener("change", async () => {
+        const file = importFile.files && importFile.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          state = {
+            ...defaultState(),
+            ...parsed,
+            names: { ...defaultState().names, ...(parsed.names || {}) },
+            settings: { ...defaultState().settings, ...(parsed.settings || {}) },
+            repairs: Array.isArray(parsed.repairs) ? parsed.repairs : []
+          };
+          saveState();
+          showToast("Data imported");
+          show(state.setupDone ? "settings" : "setup");
+        } catch (err) {
+          showToast("That file could not be imported");
+        }
+      });
+      const clearAll = document.getElementById("clearAll");
+      if (clearAll) clearAll.addEventListener("click", () => show("confirm-clear-all"));
+      const settingsHome = document.getElementById("settingsHome");
+      if (settingsHome) settingsHome.addEventListener("click", goHome);
+
+      const confirmYes = document.getElementById("confirmYes");
+      if (confirmYes) confirmYes.addEventListener("click", () => {
+        if (view.screen === "confirm-clear-repairs") {
+          state.repairs = [];
+          saveState();
+          show("past");
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          state = defaultState();
+          view = { screen: "setup", partner: 1 };
+          render();
+        }
+      });
+      const confirmNo = document.getElementById("confirmNo");
+      if (confirmNo) confirmNo.addEventListener("click", () => {
+        show(view.screen === "confirm-clear-repairs" ? "past" : "settings");
+      });
+    }
+
+    document.getElementById("settingsBtn").addEventListener("click", () => {
+      if (!state.setupDone) return;
+      show("settings");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    if (!state.setupDone) view.screen = "setup";
+    else if (state.session && state.session.step && !["home", "boot"].includes(state.session.step)) {
+      view.screen = "home";
+    } else view.screen = "home";
+
+    if (state.session && state.session.timer && state.session.timer.status === "running" && remainingMs() <= 0) {
+      state.session.timer = { status: "done", remainingMs: 0, endsAt: null };
+      state.session.step = "pause-ready";
+      saveState();
+    }
+
+    render();
+  </script>
+</body>
+</html>
